@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amjay Heee</title>
+<style>
+/* RESET & FONT */
+* { margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI",sans-serif; }
+body { background:#0b0b0b; color:#f1f1f1; line-height:1.6; }
+
+/* NAVBAR */
+.navbar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:15px 20px; background:#111; box-shadow:0 2px 15px rgba(0,0,0,0.6); flex-wrap:wrap;
+}
+.navbar h1 { color:#00e5ff; font-size:1.5rem; }
+.navbar button {
+  padding:8px 15px; border-radius:12px; border:none; cursor:pointer;
+  background:linear-gradient(135deg,#00e5ff,#0077ff); color:#000; font-weight:bold; margin-top:10px;
+}
+
+/* SECTIONS */
+section { padding:60px 20px; text-align:center; }
+
+/* LANDING */
+#landing-section h2 { font-size:2rem; margin-bottom:15px; color:#00e5ff; }
+#landing-section p { font-size:1.1rem; margin-bottom:25px; }
+#landing-section a {
+  text-decoration:none; padding:12px 25px; border-radius:25px;
+  background:linear-gradient(135deg,#00e5ff,#0077ff); color:#000; font-weight:bold; display:inline-block;
+}
+
+/* LOGIN */
+#login-section input {
+  width:90%; max-width:400px; padding:12px; margin:10px 0;
+  border-radius:8px; border:none; outline:none; background:#161616; color:#f1f1f1; font-size:1rem;
+}
+#login-section button {
+  width:90%; max-width:400px; padding:12px; margin:10px 0;
+  border-radius:12px; border:none; cursor:pointer; font-weight:bold; font-size:1rem;
+}
+button.email-btn { background:linear-gradient(135deg,#00e5ff,#0077ff); color:#000; }
+button.google-btn { background:#fff; color:#000; }
+button.apple-btn { background:#000; color:#fff; border:1px solid #444; }
+
+/* DASHBOARD */
+.dashboard-cards {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px; justify-items:center; margin-top:30px;
+}
+.card { background:#161616; padding:20px; border-radius:15px; width:100%; max-width:250px; }
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  #landing-section h2{ font-size:1.5rem; }
+  #landing-section p{ font-size:1rem; }
+  .navbar h1{ font-size:1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<h1>Amjay Heee</h1>
+<button onclick="showLogin()">Login</button>
+</nav>
+
+<!-- LANDING -->
+<section id="landing-section">
+<h2>Welcome to Amjay Heee</h2>
+<p>Yang masuk sini wajib sigmah hee</p>
+<a href="#" onclick="goToDashboard()">Get Started</a>
+</section>
+
+<!-- LOGIN -->
+<section id="login-section" style="display:none;">
+<h2>Login</h2>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button class="email-btn" onclick="loginEmail()">Login Email</button>
+<button class="google-btn">Login Google</button>
+<button class="apple-btn">Login Apple</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard-section" style="display:none;">
+<h2>Dashboard Amjay Heee</h2>
+<div class="dashboard-cards">
+<div class="card">📁 File Private</div>
+<div class="card">📊 Statistik</div>
+<div class="card">⚙️ Pengaturan</div>
+</div>
+</section>
+
+<script>
+function showLogin(){
+  document.getElementById("login-section").style.display="block";
+  document.getElementById("landing-section").style.display="none";
+}
+function loginEmail(){
+  document.getElementById("dashboard-section").style.display="block";
+  document.getElementById("login-section").style.display="none";
+  document.getElementById("landing-section").style.display="none";
+}
+function goToDashboard(){
+  document.getElementById("dashboard-section").style.display="block";
+  document.getElementById("landing-section").style.display="none";
+}
+</script>
+
+</body>
+</html>
